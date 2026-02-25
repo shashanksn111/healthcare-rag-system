@@ -40,11 +40,16 @@ This significantly improves answer accuracy and reduces hallucination compared t
 ## 🏗 Architecture Flow
 
 User Query  
-→ Query Embedding  
-→ FAISS Vector Search  
-→ Top-K Relevant Chunks  
-→ Language Model (Context + Query)  
-→ Final Response  
+↓  
+Query Embedding  
+↓  
+FAISS Vector Search  
+↓  
+Top-K Relevant Chunks  
+↓  
+Language Model (Context + Query)  
+↓  
+Final Response
 
 ---
 
