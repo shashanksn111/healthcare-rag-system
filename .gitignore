@@ -1,0 +1,20 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env
+
+# AWS / SSH keys
+*.pem
+
+# Local data (do not upload)
+data/
+
+# FAISS index files
+faiss_index/
+
+# OS files
+.DS_Store
+Thumbs.db
