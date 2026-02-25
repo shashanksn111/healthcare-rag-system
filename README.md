@@ -1,157 +1,121 @@
-# healthcare-rag-system
+# 🏥 Healthcare RAG System
 
-This project is a production-ready Retrieval-Augmented Generation (RAG) system designed to provide accurate and context-aware answers from large healthcare document collections using semantic search and large language models.
+A production-ready Retrieval-Augmented Generation (RAG) system designed to provide accurate and context-aware answers from large healthcare document collections using semantic search and large language models.
 
-Problem Statement
+##  📌 Problem Statement
 
-Healthcare professionals and patients often need quick and reliable answers from large volumes of medical documents such as clinical guidelines, research papers, reports, and prescriptions. Manually searching through these documents is time-consuming and inefficient.
+Healthcare professionals and patients often require quick and reliable answers from large volumes of medical documents such as clinical guidelines, research papers, reports, and prescriptions.
 
-Traditional keyword-based search systems fail to understand context and semantic meaning, which often results in incomplete or irrelevant results. On the other hand, directly querying large language models without grounding them in trusted documents can lead to hallucinations and unreliable medical responses.
+Manually searching through these documents is time-consuming and inefficient.
 
-There is a need for a system that:
+Traditional keyword-based search systems fail to understand semantic meaning and contextual relevance, often resulting in incomplete or irrelevant results.
 
-Understands natural language queries
+At the same time, directly querying large language models without grounding them in trusted documents can lead to hallucinated or unreliable medical responses.
 
-Retrieves contextually relevant medical information
+* There is a need for a system that can:
+* Understand natural language queries
+* Retrieve contextually relevant medical information
+* Provide accurate, grounded responses
+* Minimize hallucination risks
+* Scale efficiently for large document collections
 
-Provides accurate, grounded responses
 
-Minimizes hallucination risks
-
-Scales efficiently for large document collections
-
-Solution Overview
+## 💡 Solution Overview
 
 This project implements a Retrieval-Augmented Generation (RAG) pipeline that combines semantic embeddings, vector similarity search, and a large language model to generate reliable answers.
 
-Instead of directly asking the language model, the system follows a structured pipeline:
+Instead of directly asking the language model, the system:
 
-Medical documents are converted into vector embeddings
+- Converts medical documents into vector embeddings  
+- Stores them inside a FAISS vector index  
+- Converts the user query into an embedding  
+- Retrieves the top relevant document chunks  
+- Sends retrieved context along with the query to the language model  
+- Generates a response grounded in actual document content  
 
-These embeddings are stored in a FAISS vector index
+This significantly improves answer accuracy and reduces hallucination compared to standalone LLM systems.
 
-A user query is converted into an embedding
+---
 
-The system retrieves the most relevant document chunks
+## 🏗 Architecture Flow
 
-The retrieved context is passed along with the query to the language model
+User Query  
+→ Query Embedding  
+→ FAISS Vector Search  
+→ Top-K Relevant Chunks  
+→ Language Model (Context + Query)  
+→ Final Response  
 
-The model generates a response grounded in actual retrieved content
+---
 
-This approach significantly improves response accuracy and reduces hallucination compared to standalone LLM systems.
+## 🛠 Tech Stack
 
-Architecture Flow
+- Python  
+- FastAPI  
+- FAISS (Vector Similarity Search)  
+- Large Language Model API  
+- Docker  
+- AWS EC2  
 
-The system follows this logical flow:
+---
 
-User Query
-→ Query Embedding
-→ FAISS Vector Search
-→ Top Relevant Document Chunks
-→ Language Model (Context + Query)
-→ Generated Response
+## 📂 Project Structure
 
-Tech Stack
+- app.py – FastAPI application and API endpoints  
+- query.py – Retrieval and response generation pipeline  
+- ingestion/ – Document processing and embedding logic  
+- requirements.txt – Project dependencies  
+- Dockerfile – Container configuration  
+- README.md – Documentation  
 
-The project is built using:
+---
 
-Python
+## 🚀 How to Run Locally
 
-FastAPI
+1. Clone the repository  
+2. Install dependencies using: `pip install -r requirements.txt`  
+3. Start the application using: `uvicorn app:app --reload`  
+4. Access the API at: `http://127.0.0.1:8000`  
 
-FAISS for vector similarity search
+---
 
-Large Language Model API
+## 🐳 Running with Docker
 
-Docker for containerization
+1. Build the Docker image  
+2. Run the container and map port 8000  
+3. Access the API through your browser or API client  
 
-AWS EC2 for deployment
+---
 
-Project Structure
+## 🔍 Key Features
 
-The repository is organized in a clean and modular structure:
+- Semantic document retrieval using embeddings  
+- Efficient similarity search with FAISS  
+- Context-grounded response generation  
+- Reduced LLM hallucination  
+- Scalable architecture  
+- Containerized and deployment-ready  
 
-app.py handles the FastAPI application and API endpoints
+---
 
-query.py manages the retrieval and response generation pipeline
+## 🎯 Use Cases
 
-ingestion/ contains document processing and embedding logic
+- Clinical guideline assistance  
+- Research paper Q&A  
+- Healthcare chatbot backend  
+- Hospital internal knowledge base  
 
-requirements.txt lists project dependencies
+---
 
-Dockerfile is used for containerization
+## ⚠ Disclaimer
 
-.gitignore and .dockerignore manage unnecessary files
+This project is developed for educational and research purposes. It is not intended to replace professional medical advice.
 
-README.md contains documentation
+---
 
-How to Run Locally
+## 👨‍💻 Author
 
-To run the project locally:
+**Shashank S**  
+Machine Learning Engineer | Generative AI Enthusiast  
 
-Clone the repository
-
-Install dependencies using pip install -r requirements.txt
-
-Start the application using uvicorn app:app --reload
-
-Access the API on localhost at port 8000
-
-Running with Docker
-
-To run the system using Docker:
-
-Build the Docker image
-
-Run the container and map port 8000
-
-Access the API via your browser or API client
-
-Key Features
-
-Semantic search using embeddings
-
-Efficient similarity retrieval with FAISS
-
-Context-grounded response generation
-
-Reduced hallucination risk
-
-Scalable architecture for large document collections
-
-Containerized and deployment-ready
-
-Use Cases
-
-This system can be used for:
-
-Clinical guideline assistance
-
-Medical research document Q&A
-
-Healthcare chatbot backends
-
-Internal hospital knowledge base systems
-
-Future Improvements
-
-Possible enhancements include:
-
-Streaming responses
-
-Hybrid search (BM25 + vector search)
-
-Authentication and user management
-
-CI/CD integration
-
-Frontend dashboard for interaction
-
-Disclaimer
-
-This project is developed for educational and research purposes. It is not intended to replace professional medical advice or clinical decision-making.
-
-Author
-
-Shashank S
-AI / ML Engineer
+This project was designed and implemented end-to-end, including document ingestion, vector indexing, retrieval pipeline, and API deployment.
